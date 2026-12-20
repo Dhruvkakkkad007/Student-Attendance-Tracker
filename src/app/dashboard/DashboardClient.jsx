@@ -407,24 +407,20 @@ export default function DashboardPage() {
       };
 
       const label = status === "present" ? "Present" : "Absent";
-      if (voiceOnCardFocus) {
-        let didAdvance = false;
-        const safeAdvance = () => {
-          if (didAdvance) return;
-          didAdvance = true;
-          advance();
-        };
-        const maxWait = Math.max(350, Math.round(1100 / voiceRateRef.current));
-        const fallbackTimer = setTimeout(safeAdvance, maxWait);
-        speakText(label, targetRoll, () => {
-          clearTimeout(fallbackTimer);
-          safeAdvance();
-        });
-      } else {
+      let didAdvance = false;
+      const safeAdvance = () => {
+        if (didAdvance) return;
+        didAdvance = true;
         advance();
-      }
+      };
+      const maxWait = Math.max(350, Math.round(1100 / voiceRateRef.current));
+      const fallbackTimer = setTimeout(safeAdvance, maxWait);
+      speakText(label, targetRoll, () => {
+        clearTimeout(fallbackTimer);
+        safeAdvance();
+      });
     },
-    [sequentialIndex, students, markStudent, voiceOnCardFocus, speakText]
+    [sequentialIndex, students, markStudent, speakText]
   );
 
   // Keyboard shortcuts during Roll Call Attendance View
@@ -1421,7 +1417,7 @@ export default function DashboardPage() {
                     type="button"
                     onClick={() => setVoiceOnCardFocus((v) => !v)}
                     aria-pressed={voiceOnCardFocus}
-                    title="Toggle speaking roll numbers and Present/Absent on click or Tab"
+                    title="Toggle automatic roll-number announcements. Present/Absent confirmations are always spoken after marking."
                     className={`inline-flex items-center gap-3 rounded-xl border px-3.5 py-2 text-left transition-all duration-state-change ${
                       voiceOnCardFocus
                         ? "border-primary-border bg-primary-tint text-on-primary-tint shadow-sm hover:bg-primary-tint/80"
@@ -1443,12 +1439,12 @@ export default function DashboardPage() {
                     </span>
                     <div className="flex flex-col">
                       <span className="font-label text-sm font-bold leading-tight">
-                        Voice Feedback: {voiceOnCardFocus ? "ON" : "OFF"}
+                        Roll Number Voice: {voiceOnCardFocus ? "ON" : "OFF"}
                       </span>
                       <span className="font-body text-xs text-muted">
                         {voiceOnCardFocus
-                          ? "Speaks roll numbers & Present/Absent"
-                          : "Muted — click to enable voice"}
+                          ? "Reads roll numbers as you focus or navigate"
+                          : "Roll-number readout off; mark results are still spoken"}
                       </span>
                     </div>
                   </button>
