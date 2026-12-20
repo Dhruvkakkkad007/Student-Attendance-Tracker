@@ -21,7 +21,7 @@ export default function Navbar({ variant = "landing", activeRoute = "home" }) {
   }, []);
 
   function toggleTheme() {
-    const nextIsDark = !isDark;
+    const nextIsDark = !document.documentElement.classList.contains("dark");
     document.documentElement.classList.toggle("dark", nextIsDark);
     setIsDark(nextIsDark);
 
@@ -37,12 +37,12 @@ export default function Navbar({ variant = "landing", activeRoute = "home" }) {
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <Link
           href="/"
-          className="flex items-center gap-2.5 rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-blue"
+          className="flex min-w-0 items-center gap-2.5 rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-blue"
         >
-          <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-primary-blue text-on-primary-blue shadow-sm">
+          <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary-blue text-on-primary-blue shadow-sm">
             <CheckSquare size={20} aria-hidden="true" />
           </span>
-          <span className="font-headline text-base font-bold tracking-tight text-on-surface">
+          <span className="truncate font-headline text-base font-bold tracking-tight text-on-surface">
             Student Attendance Tracker
           </span>
         </Link>
@@ -252,6 +252,25 @@ export default function Navbar({ variant = "landing", activeRoute = "home" }) {
               </Link>
             </nav>
           )}
+          <div className="mt-4 flex items-center justify-between border-t border-border-subtle pt-4">
+            <span className="font-label text-sm font-semibold text-on-surface-subtle">
+              Appearance
+            </span>
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
+              aria-pressed={isDark}
+              className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-border-subtle bg-surface px-3 text-sm font-semibold text-on-surface transition-colors duration-state-change hover:bg-surface-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-blue"
+            >
+              {isDark ? (
+                <Sun size={17} aria-hidden="true" />
+              ) : (
+                <Moon size={17} aria-hidden="true" />
+              )}
+              <span>{isDark ? "Light mode" : "Dark mode"}</span>
+            </button>
+          </div>
         </div>
       )}
     </header>
